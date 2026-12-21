@@ -140,7 +140,6 @@ a:focus-visible {
 }
 
 .intro,
-.install,
 .resources {
   margin-bottom: 5rem;
 }
@@ -213,11 +212,6 @@ a:focus-visible {
   font-weight: 600;
 }
 
-.site-nav .site-nav-more {
-  margin-bottom: 2.4rem;
-  padding-bottom: 1.9rem;
-  border-bottom: 1px solid var(--rule-color);
-}
 
 /* Hero: full width, above the nav and content */
 .hero {
@@ -306,12 +300,19 @@ a:focus-visible {
   color: var(--white);
 }
 
-/* Install */
-.install h2 {
+.hero-note,
+.site-footer-links {
   font-size: var(--small);
-  font-weight: 600;
-  letter-spacing: 0;
-  margin: 3.2rem 0 0.8rem;
+  color: var(--topaz);
+}
+
+.hero-note {
+  margin: 1.2rem 0 0;
+}
+
+.site-footer-links {
+  display: flex;
+  gap: 2.4rem;
 }
 
 .command {
@@ -474,11 +475,6 @@ a:focus-visible {
   .hero-text {
     width: 100%;
     max-width: none;
-  }
-
-  .site-nav .site-nav-more {
-    margin-bottom: 1.2rem;
-    padding-bottom: 1.2rem;
   }
 
   .site-nav ul:last-child {

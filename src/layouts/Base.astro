@@ -71,15 +71,7 @@ const GA_ID = 'G-Y79S89HB6T';
             </div>
           )
         }
-        <nav class="site-nav" aria-label="Site">
-          <ul class="site-nav-more">
-            <li>
-              <a href="/install/" aria-current={Astro.url.pathname.startsWith('/install') ? 'page' : undefined}>
-                Install the skill
-              </a>
-            </li>
-            <li><a href={SITE.repoUrl}>GitHub</a></li>
-          </ul>
+        <nav class="site-nav" aria-label="Recommendations">
           <ul>
             {
               rules.map((rule) => (
@@ -97,7 +89,12 @@ const GA_ID = 'G-Y79S89HB6T';
         <footer class="site-footer">
           <h2>Disagree? Contribute!</h2>
           <p>
-            Issues and Pull Requests are encouraged. Make our community stronger, help more people learn, and have fun.
+            <a href={SITE.repoUrl}>Issues and Pull Requests</a> are encouraged. Make our community stronger, help more
+            people learn, and have fun.
+          </p>
+          <p class="site-footer-links">
+            <a href={SITE.repoUrl}>GitHub</a>
+            <a href="/llms.txt">llms.txt</a>
           </p>
         </footer>
       </main>

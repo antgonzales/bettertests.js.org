@@ -44,11 +44,13 @@ const jsonLd = {
 
       <p class="hero-actions">
         <a class="button button-primary" href="#rules">Read the rules</a>
-        <a class="button" href="/install/">All install options</a>
       </p>
 
       <p class="hero-label" id="install">Install as a skill for your coding agent:</p>
       <Command command={`npx skills add ${SITE.repo}`} />
+      <p class="hero-note">
+        No terminal? <a href="/better-tests.skill" download>Download better-tests.skill</a>.
+      </p>
     </div>
     <svg class="hero-logo" viewBox="0 0 32 32" aria-hidden="true">
       <rect width="32" height="32" rx="6" fill="#ffd100"></rect>
