@@ -281,8 +281,10 @@ a:focus-visible {
   flex: 0 0 auto;
   /* right edge sits on the content column's right edge */
   margin: 0 clamp(0rem, min(100vw, 112rem) - 108.8rem, 3.2rem) 0 auto;
-  width: 22rem;
-  height: 22rem;
+  /* shrinks with the page, and goes away on small screens */
+  width: clamp(12rem, 20vw, 22rem);
+  height: auto;
+  aspect-ratio: 1;
 }
 
 .button {
@@ -460,10 +462,8 @@ a:focus-visible {
   }
 
   .hero {
-    flex-direction: column-reverse;
-    align-items: flex-start;
-    gap: 2rem;
-    padding: 3.2rem 1.6rem 4rem;
+    display: block;
+    padding: 2.4rem 1.6rem 4rem;
   }
 
   .hero h1 {
@@ -475,14 +475,14 @@ a:focus-visible {
   }
 
   .hero-github {
-    top: 3.2rem;
-    right: 1.6rem;
+    position: static;
+    display: block;
+    width: fit-content;
+    margin: 0 0 2rem auto;
   }
 
   .hero-logo {
-    margin: 0;
-    width: 6.4rem;
-    height: 6.4rem;
+    display: none;
   }
 
   .hero-text {
