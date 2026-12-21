@@ -1,6 +1,6 @@
 # Better Tests
 
-JavaScript testing best practices for developer joy. Twelve rules, published as a website and as an agent skill.
+JavaScript testing best practices for people and coding agents. Twelve rules, published as a website and as an agent skill.
 
 Site: https://bettertests.js.org
 

@@ -8,7 +8,7 @@ export const GET: APIRoute = async ({ site }) => {
 
 > ${SITE.description}
 
-Each recommendation has a short explanation and a bad and good example. Every example is lifted from a test that runs in CI.
+Each rule has a short explanation and a bad and good example. Every example is lifted from a test that runs in CI.
 
 ## Rules
 

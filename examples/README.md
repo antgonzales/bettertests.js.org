@@ -6,7 +6,7 @@ site.
 
 ```
 src/       fixtures: transformData(), <SignUpForm />, <ProductPage />, factories
-rules/     NN-slug.test.jsx, one per recommendation
+rules/     NN-slug.test.jsx, one per rule
 scripts/   sync-markdown.mjs, copies marked regions into ../skills/better-tests/rules
 ```
 
