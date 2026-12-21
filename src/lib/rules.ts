@@ -100,7 +100,24 @@ async function load(): Promise<Rule[]> {
       } satisfies Rule;
     })
   );
-  return rules.sort((a, b) => a.order - b.order);
+  rules.sort((a, b) => a.order - b.order);
+  await checkSkillLinks(rules);
+  return rules;
+}
+
+/**
+ * SKILL.md links to each rule file by name. Fail the build if a link points
+ * at a missing file, or if a rule file is not linked, so agents never get a
+ * dead link or miss a rule.
+ */
+async function checkSkillLinks(rules: Rule[]) {
+  const skill = await readFile(join(SKILL_DIR, 'SKILL.md'), 'utf8');
+  const linked = new Set([...skill.matchAll(/\]\(rules\/([^)]+)\.md\)/g)].map((m) => m[1]));
+  const ids = new Set(rules.map((r) => r.id));
+  const missing = [...linked].filter((id) => !ids.has(id));
+  const unlinked = [...ids].filter((id) => !linked.has(id));
+  if (missing.length) throw new Error(`SKILL.md links to rules that do not exist: ${missing.join(', ')}`);
+  if (unlinked.length) throw new Error(`SKILL.md does not link to these rules: ${unlinked.join(', ')}`);
 }
 
 /** A rule as a standalone markdown document. */
