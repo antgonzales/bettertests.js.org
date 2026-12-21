@@ -5,13 +5,15 @@ description: JavaScript and TypeScript testing rules from bettertests.js.org. Us
 
 # Better Tests
 
-Eight rules for writing JavaScript tests that describe behavior and survive refactors.
+Twelve rules for writing JavaScript tests that describe behavior and survive refactors.
 
 ## How to use this skill
 
-1. Before writing or changing a test, read the rule files that match the task. Each file is short: when it applies, the rule, why it exists, and a bad and good example.
-2. Use the project's own test runner and assertion style. The examples use the `describe`, `it`, and `expect` shared by most JavaScript test runners, and Node's built-in `assert`.
+1. Before writing or changing a test, read the rule files that match the task. Each file is short: the rule and why it exists, then a bad and a good example.
+2. Use the project's own test runner and assertion style. The examples use `describe`, `it`, and `expect`, Testing Library for components, and Node's built-in `assert` for plain functions.
 3. Before you report the work as done, run the checklist at the bottom.
+
+Every example is lifted from a test that runs in CI. The bad examples pass too; each opens with a comment that says what is wrong with it.
 
 If a rule conflicts with an explicit instruction from the user or the project's own conventions, follow the instruction and say which rule you set aside.
 
@@ -20,19 +22,26 @@ If a rule conflicts with an explicit instruction from the user or the project's 
 | # | Rule | When it applies |
 | --- | --- | --- |
 | 1 | [Describe the object](rules/describe-the-object.md) | Writing a top-level `describe` |
-| 2 | [Nest describe blocks for context](rules/nest-describe-for-context.md) | Several tests share a condition such as "when signed out" |
-| 3 | [Describe expected behavior](rules/describe-expected-behavior.md) | Writing an `it` or `test` title |
-| 4 | [Single expectation tests](rules/single-expectation.md) | A test is about to assert on more than one behavior |
-| 5 | [Don't use "should"](rules/dont-use-should.md) | Writing an `it` or `test` title |
-| 6 | [Don't use mocks](rules/dont-use-mocks.md) | Reaching for a module mock or a spy on a library |
+| 2 | [Nest describe blocks for context](rules/nest-describe-blocks-for-context.md) | Several tests share a condition such as "when the user is a guest" |
+| 3 | [Describe behavior, not implementation](rules/describe-behavior-not-implementation.md) | Writing an `it` or `test` title |
+| 4 | [Don't use "should"](rules/dont-use-should.md) | Writing an `it` or `test` title |
+| 5 | [One behavior per test](rules/one-behavior-per-test.md) | A test asserts on more than one outcome |
+| 6 | [Use test.each for tables](rules/use-test-each-for-tables.md) | The same assertion runs against several inputs |
 | 7 | [Create only the data you need](rules/create-only-the-data-you-need.md) | Writing `beforeEach`, fixtures, or factories |
 | 8 | [Test what the user sees](rules/test-what-the-user-sees.md) | Testing a component or page |
+| 9 | [Query by role, label and text before test id](rules/query-by-role-before-test-id.md) | Finding an element in a component test |
+| 10 | [Await everything async](rules/await-everything-async.md) | A test touches user events, requests, or timers |
+| 11 | [Stub the boundary, not your modules](rules/stub-the-boundary-not-your-modules.md) | Reaching for a module mock |
+| 12 | [Snapshots are not the default assertion](rules/snapshots-are-not-the-default-assertion.md) | Reaching for a snapshot |
 
 ## Checklist before you finish
 
-- Every `describe` names the thing under test, with nested blocks for shared context.
+- Every `describe` names the thing under test, with nested blocks for shared conditions.
 - Every test title states a behavior in the present tense, without "should".
-- Each test makes one assertion about one behavior.
-- No module mocks or spies on libraries. Network and other boundaries are stubbed at the boundary.
+- Each test proves one behavior. Repeated cases are a table.
 - Setup creates only what the test reads.
-- Component tests find elements and assert the way a user would.
+- Component tests query by role, label, or text and assert on what the user sees.
+- Every async call is awaited. No `setTimeout` waits.
+- No mocks of modules the project owns. The network and the clock are stubbed at the boundary.
+- Snapshots appear only where the exact output is the behavior.
+- The tests were run, and the summary reports the actual result.

@@ -1,6 +1,6 @@
 {
   "name": "better-tests",
-  "description": "Eight rules for writing JavaScript tests that describe behavior and survive refactors",
+  "description": "Twelve rules for writing JavaScript tests that describe behavior and survive refactors",
   "version": "1.0.0",
   "author": {
     "name": "Anthony Gonzales",

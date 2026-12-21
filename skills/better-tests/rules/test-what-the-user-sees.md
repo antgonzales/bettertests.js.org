@@ -1,47 +1,53 @@
 ---
 title: Test what the user sees
-category: isolation
 order: 8
 ---
 
-## When
-
-Testing a component or page.
-
-## Rule
-
-Drive the UI the way a user does and assert on what a user can perceive.
-
-- Find elements by role, label, or text. Use `data-testid` only when nothing else identifies the element.
-- Interact with `userEvent` or real browser input, not by calling handlers or setting state.
-- Assert on visible text, accessible state, and navigation. Don't read component state, props, hooks, or class names.
-
-Use [Testing Library](https://testing-library.com/) for component tests and [Playwright](https://playwright.dev/) for tests in a real browser.
-
-## Why
-
-Users don't see state or props. A test that reads them passes when the screen is broken and fails when the internals are renamed. Role and label queries also fail when the markup stops being accessible, which is a real bug.
+Assert on what appears on screen: text, roles, visible state. Class names,
+element order and component internals are implementation details that change
+in refactors users never notice. [Testing Library](https://testing-library.com/)
+enforces this in component tests; [Playwright](https://playwright.dev/) does the
+same in a real browser, and [Puppeteer](https://pptr.dev/) is a fine lower-level
+option. PhantomJS and Nightmare are unmaintained; drop them.
 
 ## Bad
 
-```javascript
-it('opens the menu', () => {
-  const { container } = render(<Menu />);
+<!-- example:bad rules/08-test-what-the-user-sees.test.jsx -->
+```jsx
+// Problem: asserts on class names and element order. Renaming a class or
+// moving the price fails the test while the page still looks right.
+describe('<ProductPage />', () => {
+  it('shows the price', () => {
+    const product = buildProduct({ priceCents: 19900 });
+    const { container } = render(<ProductPage product={product} />);
+    const price = container.querySelector('.product__price');
+    expect(price).not.toBeNull();
+    expect(price.textContent).toBe('$199.00');
+    expect(container.firstChild.children[1]).toBe(price);
+  });
 
-  fireEvent.click(container.querySelector('.menu__toggle'));
-
-  expect(container.querySelector('.menu')).toHaveClass('menu--open');
+  it('marks guests', () => {
+    const { container } = render(<ProductPage product={buildProduct()} />);
+    expect(container.querySelector('.guest-banner')).not.toBeNull();
+  });
 });
 ```
+<!-- /example -->
 
 ## Good
 
-```javascript
-it('opens the menu', async () => {
-  render(<Menu />);
+<!-- example:good rules/08-test-what-the-user-sees.test.jsx -->
+```jsx
+describe('<ProductPage />', () => {
+  it('shows the price', () => {
+    render(<ProductPage product={buildProduct({ priceCents: 19900 })} />);
+    expect(screen.getByText('$199.00')).toBeVisible();
+  });
 
-  await userEvent.click(screen.getByRole('button', { name: 'Menu' }));
-
-  expect(screen.getByRole('menu')).toBeVisible();
+  it('tells guests they are browsing as a guest', () => {
+    render(<ProductPage product={buildProduct()} />);
+    expect(screen.getByRole('status')).toHaveTextContent('Browsing as a guest');
+  });
 });
 ```
+<!-- /example -->

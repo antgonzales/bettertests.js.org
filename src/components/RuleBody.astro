@@ -11,9 +11,7 @@ const { rule, heading: Heading = 'h3' } = Astro.props;
 ---
 
 <div class="recommendation-content">
-  <p class="when"><strong>When:</strong> <Fragment set:html={rule.html.when} /></p>
-  <Fragment set:html={rule.html.rule} />
-  <Fragment set:html={rule.html.why} />
+  <Fragment set:html={rule.html.prose} />
 
   <Heading class="spec spec-wrong">Bad</Heading>
   <Fragment set:html={rule.html.bad} />
@@ -21,4 +19,7 @@ const { rule, heading: Heading = 'h3' } = Astro.props;
   <Heading class="spec spec-right">Good</Heading>
   <Fragment set:html={rule.html.good} />
 </div>
-<a href={`${SITE.repoUrl}/edit/master/${rule.path}`}>Edit this recommendation &rarr;</a>
+<p class="recommendation-links">
+  <a href={`${SITE.repoUrl}/blob/master/${rule.testPath}`}>See the test these examples run in</a>
+  <a href={`${SITE.repoUrl}/edit/master/${rule.path}`}>Edit this recommendation &rarr;</a>
+</p>

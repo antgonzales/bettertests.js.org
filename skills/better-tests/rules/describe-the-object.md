@@ -1,41 +1,51 @@
 ---
 title: Describe the object
-category: naming
 order: 1
 ---
 
-## When
-
-Writing a top-level `describe`.
-
-## Rule
-
-Name the function, class, or component under test the way its documentation would. Write functions with open parentheses and no parameters, like `parseInt()` on MDN. Write components as tags.
-
-## Why
-
-The name is the first line of every failure message. A reader should be able to search the codebase for it and land on the code.
+Name the describe block after the thing under test, written the way you would
+call it: `transformData()` for a function, `<SignUpForm />` for a component,
+`Analytics` for a class. The title then matches what you grep for in the
+codebase, and nested blocks only have to add the condition. Prose titles drift
+from the code as soon as someone renames a function.
 
 ## Bad
 
-```javascript
-describe('a function to transform data', () => {});
+<!-- example:bad rules/01-describe-the-object.test.jsx -->
+```jsx
+// Problem: prose titles drift from the code and are hard to grep for.
+describe('a function to transform data', () => {
+  it('drops rows without an id', () => {
+    const rows = [{ display_name: 'No id', price_cents: 100 }];
+    assert.deepEqual(transformData(rows), []);
+  });
+});
 
-describe('a class to track analytics', () => {});
-
-describe('a React component to render dates', () => {});
-
-describe('a web component to render dates', () => {});
+describe('the sign up form component', () => {
+  it('asks for an email', () => {
+    render(<SignUpForm />);
+    expect(screen.getByRole('textbox', { name: 'Email' })).toBeRequired();
+  });
+});
 ```
+<!-- /example -->
 
 ## Good
 
-```javascript
-describe('transformData()', () => {});
+<!-- example:good rules/01-describe-the-object.test.jsx -->
+```jsx
+describe('transformData()', () => {
+  it('drops rows without an id', () => {
+    const rows = [{ display_name: 'No id', price_cents: 100 }];
+    assert.deepEqual(transformData(rows), []);
+  });
+});
 
-describe('Analytics()', () => {});
-
-describe('<Dates/>', () => {});
-
-describe('<date-list>', () => {});
+describe('<SignUpForm />', () => {
+  it('asks for an email', () => {
+    render(<SignUpForm />);
+    expect(screen.getByRole('textbox', { name: 'Email' })).toBeRequired();
+  });
+});
 ```
+<!-- /example -->

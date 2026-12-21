@@ -1,28 +1,35 @@
 /*
- * Ported from the original Jekyll stylesheets (_sass/*.scss).
- * Same palette, type scale, layout, and recommendation styling.
+ * Ported from the Jekyll stylesheets on the content/2026-rules-refresh branch.
+ *
+ * Prose in the system sans; code in the system mono. No webfonts: this page
+ * is read next to GitHub and MDN, and the code blocks are the content.
  */
 :root {
   --white: #fff;
-  --ink: #222;
+  --ochre: #ffd100;
   --eerie-black: #202020;
   --topaz: #7f7e81;
-  --ochre: #ffd100;
-  --free-blue: #455ac8;
-  --link-bg: #fcf8f3;
-  --code-bg: #282c34;
-  --inline-code-bg: #002b36;
 
-  --mono: SFMono-Regular, Consolas, Liberation Mono, Menlo, monospace;
+  --inline-code-bg: #f0f0f2;
+  --code-bg: #282c34;
+  --code-header-bg: #21252b;
+  --rule-color: #e4e4e8;
+  --underline-color: #b9b9c2;
+  --bad: #e06c75; /* one-dark red, read on the dark header */
+  --good: #98c379; /* one-dark green */
+
+  --mono: ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
   --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji',
-    'Segoe UI Emoji', 'Segoe UI Symbol';
+    'Segoe UI Emoji';
+
+  --small: 1.5rem;
 }
 
 /* Base */
 html {
   font-size: 62.5%;
   box-sizing: border-box;
-  scroll-padding-top: 3rem;
+  scroll-padding-top: 2.4rem;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -36,158 +43,193 @@ body {
   margin: 0;
   border-top: 0.4rem solid var(--ochre);
   background: var(--white);
-  font-size: 1.6rem;
+  font-size: 1.7rem;
   font-family: var(--sans);
-  line-height: 1.6;
+  line-height: 1.55;
   color: var(--eerie-black);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 ::selection {
-  background: var(--ink);
-  color: var(--white);
-}
-
-a {
-  color: var(--ink);
-  text-decoration: none;
-  background: var(--link-bg);
-  border-bottom: 0.1em dotted;
-}
-
-a:hover,
-a:focus,
-a:active {
-  border-bottom-style: solid;
-  border-bottom-color: inherit;
-}
-
-:focus-visible {
-  outline: 0.2rem solid var(--free-blue);
-  outline-offset: 0.2rem;
+  background: var(--ochre);
+  color: var(--eerie-black);
 }
 
 /* Typography */
 h1,
 h2,
 h3 {
-  line-height: 1.2;
-  font-weight: 500;
+  line-height: 1.15;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  margin: 0 0 1.6rem;
+  text-wrap: balance;
 }
 
 h1 {
-  font-size: 3.6rem;
-  margin: 0 0 2.4rem;
+  font-size: 3.2rem;
 }
 
 h2 {
-  font-size: 3.04rem;
-  margin: 0 0 2rem;
+  font-size: 2.6rem;
 }
 
-h3 {
-  font-size: 2.4rem;
+p {
+  margin: 0 0 1.6rem;
+}
+
+strong {
+  font-weight: 600;
 }
 
 code,
 pre {
   font-family: var(--mono);
-  font-size: 1.6rem;
+  font-size: 1.35rem;
+  line-height: 1.6;
 }
 
 :not(pre) > code {
-  background-color: var(--inline-code-bg);
-  color: var(--white);
-  padding: 0.5rem;
+  font-size: 0.9em;
+  background: var(--inline-code-bg);
+  color: inherit;
+  padding: 0.1em 0.35em;
   border-radius: 0.3rem;
-  line-height: 1.45;
-  vertical-align: middle;
+  white-space: nowrap;
+}
+
+pre {
+  margin: 0;
+  overflow-x: auto;
+  tab-size: 2;
+}
+
+a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--underline-color);
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.18em;
+}
+
+a:hover,
+a:focus-visible {
+  text-decoration-color: currentColor;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--ochre);
+  outline-offset: 2px;
 }
 
 /* Layout */
 .layout {
-  max-width: 108rem;
-  margin: auto;
+  max-width: 112rem;
+  margin: 0 auto;
   display: flex;
+  gap: 4rem;
+  padding: 0 2.4rem;
 }
 
 .page-content {
-  flex: 1;
-  min-width: 0;
-  max-width: 68rem;
-  margin: 3rem auto auto;
-  padding-bottom: 6rem;
+  flex: 1 1 auto;
+  min-width: 0; /* lets code blocks scroll instead of widening the column */
+  max-width: 72rem;
+  padding: 4rem 0 6rem;
 }
 
-.site-header {
-  position: sticky;
-  flex: none;
-  width: 35rem;
-  padding: 3rem;
-  top: 0;
-  height: 100vh;
-  overflow-y: auto;
+.intro,
+.install,
+.resources {
+  margin-bottom: 5rem;
 }
 
 /* Header */
+.site-header {
+  position: sticky;
+  top: 0;
+  flex: 0 0 28rem;
+  align-self: flex-start;
+  max-height: 100vh;
+  overflow-y: auto;
+  padding: 4rem 0 4rem;
+}
+
 .site-marquee {
-  padding-bottom: 5rem;
+  margin-bottom: 3.2rem;
 }
 
 .site-title {
-  letter-spacing: 0.2rem;
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: var(--small);
+  font-weight: 700;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  font-weight: bold;
+  text-decoration: none;
+  margin-bottom: 0.6rem;
+}
+
+.site-title:focus-visible {
+  outline: none;
+  text-decoration: underline;
+  text-decoration-color: var(--ochre);
+  text-decoration-thickness: 0.2em;
+  text-underline-offset: 0.3em;
 }
 
 .site-description {
   margin: 0;
-  font-size: 1.5rem;
+  font-size: var(--small);
+  color: var(--topaz);
+  max-width: 24ch;
 }
 
 .site-nav ul {
-  margin-top: 0;
-  margin-bottom: 0;
-  padding-left: 0;
-  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .site-nav li {
-  padding: 1rem 0;
+  padding: 0.5rem 0;
+  font-size: var(--small);
+  line-height: 1.4;
 }
 
 .site-nav a {
-  display: inline-block;
-  margin-top: 0.6rem;
-  margin-bottom: 0.6rem;
+  text-decoration: none;
+}
+
+.site-nav a:hover,
+.site-nav a:focus-visible {
+  text-decoration: underline;
+  text-decoration-color: currentColor;
+  text-underline-offset: 0.18em;
 }
 
 .site-nav a[aria-current='page'] {
-  border-bottom-style: solid;
-  font-weight: bold;
+  font-weight: 600;
 }
 
-.site-nav-more {
-  margin-top: 3rem !important;
-  padding-top: 2rem !important;
-  border-top: 0.1rem solid #ddd;
+.site-nav .site-nav-more {
+  margin-top: 2.4rem;
+  padding-top: 1.9rem;
+  border-top: 1px solid var(--rule-color);
 }
 
-/* Intro and install */
-.intro,
-.install,
-.resources {
-  margin-bottom: 6rem;
-}
-
+/* Install */
 .install h3 {
-  font-size: 1.6rem;
-  font-weight: bold;
-  margin: 3rem 0 1rem;
+  font-size: var(--small);
+  font-weight: 600;
+  letter-spacing: 0;
+  margin: 2.4rem 0 0.8rem;
 }
 
 .command {
   display: flex;
-  margin-bottom: 1rem;
+  margin-bottom: 0.8rem;
   background: var(--code-bg);
   border-radius: 0.6rem;
   overflow: hidden;
@@ -195,129 +237,149 @@ pre {
 
 .command pre {
   flex: 1;
-  margin: 0;
-  padding: 1.5rem;
-  overflow-x: auto;
+  padding: 1.2rem 1.6rem;
   color: #abb2bf;
 }
 
 .command button {
-  font: inherit;
-  font-size: 1.4rem;
-  min-width: 8rem;
-  padding: 0 1.5rem;
-  color: var(--white);
-  background: none;
+  font-family: var(--mono);
+  font-size: 1.3rem;
+  min-width: 7.2rem;
+  padding: 0 1.4rem;
+  color: #abb2bf;
+  background: var(--code-header-bg);
   border: 0;
-  border-left: 0.1rem solid #3e4451;
   cursor: pointer;
 }
 
-.command button:hover {
-  background: #3e4451;
+.command button:hover,
+.command button:focus-visible {
+  color: var(--white);
 }
 
 /* Recommendations */
 .recommendation {
-  margin-bottom: 6rem;
+  margin-bottom: 7.2rem;
+}
+
+.recommendation-header {
+  margin-bottom: 1.6rem;
+}
+
+.recommendation-title {
+  margin: 0;
 }
 
 .recommendation-title a {
-  color: inherit;
-  background: none;
-  border-bottom: 0;
+  text-decoration: none;
 }
 
-.recommendation-title a:hover {
-  border-bottom: 0.1em solid;
+.recommendation-title a:hover,
+.recommendation-title a:focus-visible {
+  text-decoration: underline;
+  text-decoration-color: var(--underline-color);
 }
 
 .recommendation-content {
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.6rem;
 }
 
+/*
+ * "Bad" / "Good" headers sit on the code block itself: same dark surface,
+ * label in the syntax theme's own red or green, and a rule in that color.
+ */
 .recommendation-content .spec {
-  color: white;
-  padding: 1.25rem 1.5rem;
+  margin: 2.4rem 0 0;
+  padding: 0.9rem 1.6rem;
+  background: var(--code-header-bg);
+  border-top: 3px solid;
   border-radius: 0.6rem 0.6rem 0 0;
-  margin-top: 2.4rem;
-  margin-bottom: 0;
-  text-transform: uppercase;
-  font-size: 1.8rem;
-}
-
-.recommendation-content pre {
-  margin: 0;
-  padding: 1.5rem;
-  border-radius: 0 0 0.6rem 0.6rem;
-  overflow: auto;
+  font-family: var(--mono);
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
 }
 
 .spec-wrong {
-  background-color: red;
+  color: var(--bad);
+  border-color: var(--bad);
 }
 
 .spec-right {
-  background-color: green;
+  color: var(--good);
+  border-color: var(--good);
 }
 
-/* Recommendation page */
-.pager {
+.recommendation-content pre {
+  padding: 1.6rem;
+  border-radius: 0 0 0.6rem 0.6rem;
+}
+
+.recommendation-links,
+.pager,
+.pager-all {
   display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 2.4rem;
+  font-size: var(--small);
+  color: var(--topaz);
+}
+
+.pager {
   justify-content: space-between;
-  gap: 2rem;
-  margin-bottom: 2rem;
+  margin: 0 0 1.2rem;
+  padding-top: 2.4rem;
+  border-top: 1px solid var(--rule-color);
+  color: inherit;
 }
 
 .pager-all {
-  display: flex;
-  gap: 2rem;
   margin: 0 0 6rem;
 }
 
-@media (max-width: 800px) {
+.resources ul {
+  padding-left: 2rem;
+}
+
+@media (max-width: 56em) {
   .layout {
     display: block;
-  }
-
-  .site-header {
-    position: static;
-    width: auto;
-    height: auto;
-    padding: 2rem 2rem 0;
-  }
-
-  .site-marquee {
-    padding-bottom: 1rem;
-  }
-
-  .site-nav ul:first-child {
-    display: none;
-  }
-
-  .site-nav-more {
-    display: flex;
-    gap: 2rem;
-    margin-top: 0 !important;
-    padding-top: 0 !important;
-    border-top: 0;
+    padding: 0 1.6rem;
   }
 
   .page-content {
     max-width: none;
-    padding-inline: 2rem;
+    padding-top: 2.4rem;
   }
 
-  h1 {
-    font-size: 3rem;
+  .site-header {
+    position: static;
+    flex: none;
+    max-height: none;
+    overflow: visible;
+    padding: 2.4rem 0 0;
+    border-bottom: 1px solid var(--rule-color);
   }
 
-  h2 {
-    font-size: 2.6rem;
+  .site-marquee {
+    margin-bottom: 2rem;
   }
 
-  code,
-  pre {
-    font-size: 1.4rem;
+  .site-description {
+    max-width: none;
+  }
+
+  .site-nav li {
+    padding: 0.35rem 0;
+  }
+
+  .site-nav .site-nav-more {
+    margin-top: 1.2rem;
+    padding: 1.2rem 0 1.6rem;
+  }
+
+  .recommendation-content pre {
+    padding: 1.2rem;
   }
 }

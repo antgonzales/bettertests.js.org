@@ -8,7 +8,7 @@ export const GET: APIRoute = async ({ site }) => {
 
 > ${SITE.description}
 
-Examples use the describe, it, and expect syntax shared by most JavaScript test runners, and Node's built-in assert. Each rule states when it applies, the rule, why it exists, and a bad and good example.
+Each recommendation has a short explanation and a bad and good example. Every example is lifted from a test that runs in CI.
 
 ## Rules
 
