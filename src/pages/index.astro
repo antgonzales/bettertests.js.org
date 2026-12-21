@@ -32,42 +32,29 @@ const jsonLd = {
 ---
 
 <Base jsonLd={jsonLd} markdown="/llms-full.txt">
-  <section class="intro">
-    <h1>What is Better Tests?</h1>
-    <p>
-      Better Tests is a collection of Javascript testing best practices inspired by{' '}
-      <a href="https://www.betterspecs.org/">BetterSpecs.org</a> to improve your coding skills and level up your test suite.
+  <section class="hero">
+    <h1>Better Tests</h1>
+    <p class="hero-lede">
+      A collection of Javascript testing best practices inspired by{' '}
+      <a href="https://www.betterspecs.org/">BetterSpecs.org</a> to improve your coding skills and level up your test
+      suite.
     </p>
+
+    <p class="hero-label" id="install">Install as a skill for your coding agent:</p>
+    <Command command={`npx skills add ${SITE.repo}`} />
+
+    <p class="hero-actions">
+      <a class="button button-primary" href="#rules">Read the rules</a>
+      <a class="button" href="/install/">All install options</a>
+    </p>
+  </section>
+
+  <section class="intro">
     <p>
       <em>Note:</em> The examples use the <code>describe</code>, <code>it</code> and <code>expect</code> shared by most
       Javascript test runners, <a href="https://testing-library.com/">Testing Library</a> for components, and Node's
       built-in <code>assert</code> for plain functions. Every code block below is lifted from a test that runs in CI;
       see <a href={`${SITE.repoUrl}/tree/master/examples`}>examples/</a>.
-    </p>
-  </section>
-
-  <section class="install" id="install">
-    <h2>Give the rules to your coding agent</h2>
-    <p>
-      The same recommendations ship as an agent skill. Your agent reads the ones that apply before it writes or reviews
-      a test.
-    </p>
-
-    <h3>Any agent that supports skills</h3>
-    <Command command={`npx skills add ${SITE.repo}`} />
-
-    <h3>Claude Code</h3>
-    <Command command={`claude plugin marketplace add ${SITE.repo}`} />
-    <Command command="claude plugin install better-tests@bettertests" />
-
-    <h3>Download</h3>
-    <p>
-      <a href="/better-tests.skill" download>Download better-tests.skill</a>, a zip archive with <code>SKILL.md</code>{' '}
-      and the rule files. Upload it to Claude, or unzip it into your agent's skills folder.
-    </p>
-    <p>
-      Agents can also read this site directly. Start at <a href="/llms.txt">llms.txt</a>, or add <code>.md</code> to any
-      recommendation's address.
     </p>
   </section>
 

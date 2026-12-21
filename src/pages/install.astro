@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import Command from '../components/Command.astro';
+import { SITE } from '../lib/rules';
+---
+
+<Base
+  title="Install the skill"
+  description="Install the Better Tests rules as a skill for your coding agent: with the skills CLI, as a Claude Code plugin, or as a download."
+>
+  <section class="install">
+    <h1>Install the skill</h1>
+    <p>
+      The recommendations on this site ship as an agent skill. Your agent reads the ones that apply before it writes or
+      reviews a test.
+    </p>
+
+    <h2>Any agent that supports skills</h2>
+    <Command command={`npx skills add ${SITE.repo}`} />
+
+    <h2>Claude Code</h2>
+    <Command command={`claude plugin marketplace add ${SITE.repo}`} />
+    <Command command="claude plugin install better-tests@bettertests" />
+
+    <h2>Download</h2>
+    <p>
+      <a href="/better-tests.skill" download>Download better-tests.skill</a>, a zip archive with <code>SKILL.md</code>{' '}
+      and the rule files. Upload it to Claude, or unzip it into your agent's skills folder.
+    </p>
+
+    <h2>Read the site directly</h2>
+    <p>
+      Agents can read the recommendations without installing anything. Start at <a href="/llms.txt">llms.txt</a>, or
+      add <code>.md</code> to any recommendation's address.
+    </p>
+  </section>
+</Base>

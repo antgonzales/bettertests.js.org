@@ -67,7 +67,11 @@ const GA_ID = 'G-Y79S89HB6T';
         </div>
         <nav class="site-nav" aria-label="Site">
           <ul class="site-nav-more">
-            <li><a href="/#install">Install the skill</a></li>
+            <li>
+              <a href="/install/" aria-current={Astro.url.pathname.startsWith('/install') ? 'page' : undefined}>
+                Install the skill
+              </a>
+            </li>
             <li><a href={SITE.repoUrl}>GitHub</a></li>
           </ul>
           <ul>
