@@ -219,21 +219,41 @@ a:focus-visible {
   border-bottom: 1px solid var(--rule-color);
 }
 
-/* Hero */
+/* Hero: full width, above the nav and content */
 .hero {
-  margin-bottom: 4rem;
+  max-width: 112rem;
+  margin: 0 auto;
+  padding: 7.2rem 2.4rem 6.4rem;
+  display: flex;
+  align-items: center;
+  gap: 4rem;
+  border-bottom: 1px solid var(--rule-color);
+}
+
+.hero-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 64rem;
 }
 
 .hero h1 {
-  font-size: 4.8rem;
-  letter-spacing: -0.03em;
-  margin-bottom: 1.6rem;
+  font-size: 6.4rem;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  margin-bottom: 2rem;
 }
 
 .hero-lede {
-  font-size: 2rem;
+  font-size: 2.1rem;
   line-height: 1.45;
-  margin-bottom: 3.2rem;
+  margin-bottom: 2.8rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+  margin: 0 0 3.2rem;
 }
 
 .hero-label {
@@ -241,11 +261,16 @@ a:focus-visible {
   margin-bottom: 0.8rem;
 }
 
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.2rem;
-  margin: 2.4rem 0 0;
+.hero .command {
+  margin-bottom: 0;
+}
+
+.hero-logo {
+  flex: 0 0 auto;
+  /* right edge sits on the content column's right edge */
+  margin: 0 clamp(0rem, min(100vw, 112rem) - 108.8rem, 3.2rem) 0 auto;
+  width: 22rem;
+  height: 22rem;
 }
 
 .button {
@@ -422,12 +447,30 @@ a:focus-visible {
     padding: 0.35rem 0;
   }
 
+  .hero {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    gap: 2rem;
+    padding: 3.2rem 1.6rem 4rem;
+  }
+
   .hero h1 {
-    font-size: 4rem;
+    font-size: 4.4rem;
   }
 
   .hero-lede {
     font-size: 1.8rem;
+  }
+
+  .hero-logo {
+    margin: 0;
+    width: 6.4rem;
+    height: 6.4rem;
+  }
+
+  .hero-text {
+    width: 100%;
+    max-width: none;
   }
 
   .site-nav .site-nav-more {

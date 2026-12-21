@@ -16,6 +16,7 @@ interface Props {
 const { title, description = SITE.description, markdown, jsonLd, type = 'website', current } = Astro.props;
 const rules = await getRules();
 const isHome = Astro.url.pathname === '/';
+const hasHero = Astro.slots.has('hero');
 const pageTitle = title ? `${title} | ${SITE.title}` : `${SITE.title}: JavaScript testing best practices`;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const image = new URL('/better-tests-logo.png', Astro.site).href;
@@ -59,12 +60,19 @@ const GA_ID = 'G-Y79S89HB6T';
     }
   </head>
   <body>
+    <slot name="hero" />
     <div class="layout">
       <header class="site-header">
-        <div class="site-marquee">
-          <a class="site-title" href="/">{SITE.title}</a>
-          <p class="site-description">Javascript testing best practices for developer joy.</p>
-        </div>
+        {
+          !hasHero && (
+            <div class="site-marquee">
+              <a class="site-title" href="/">
+                {SITE.title}
+              </a>
+              <p class="site-description">Javascript testing best practices for developer joy.</p>
+            </div>
+          )
+        }
         <nav class="site-nav" aria-label="Site">
           <ul class="site-nav-more">
             <li>
