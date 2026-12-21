@@ -230,6 +230,18 @@ a:focus-visible {
   border-bottom: 1px solid var(--rule-color);
 }
 
+.hero {
+  position: relative;
+}
+
+.hero-github {
+  position: absolute;
+  top: 2.4rem;
+  /* same right edge as the logo and the content column */
+  right: calc(2.4rem + clamp(0rem, min(100vw, 112rem) - 108.8rem, 3.2rem));
+  font-size: var(--small);
+}
+
 .hero-text {
   flex: 1 1 auto;
   min-width: 0;
@@ -460,6 +472,11 @@ a:focus-visible {
 
   .hero-lede {
     font-size: 1.8rem;
+  }
+
+  .hero-github {
+    top: 3.2rem;
+    right: 1.6rem;
   }
 
   .hero-logo {
