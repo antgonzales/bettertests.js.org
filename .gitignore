@@ -1,7 +1,4 @@
-_site
-.sass-cache
-.jekyll-cache
-.jekyll-metadata
-vendor
-bin
+node_modules
+dist
+.astro
 .DS_Store

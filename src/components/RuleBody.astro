@@ -1,0 +1,24 @@
+---
+import { SITE, type Rule } from '../lib/rules';
+
+interface Props {
+  rule: Rule;
+  /** Heading tag for the Bad and Good labels. */
+  heading?: 'h2' | 'h3';
+}
+
+const { rule, heading: Heading = 'h3' } = Astro.props;
+---
+
+<div class="recommendation-content">
+  <p class="when"><strong>When:</strong> <Fragment set:html={rule.html.when} /></p>
+  <Fragment set:html={rule.html.rule} />
+  <Fragment set:html={rule.html.why} />
+
+  <Heading class="spec spec-wrong">Bad</Heading>
+  <Fragment set:html={rule.html.bad} />
+
+  <Heading class="spec spec-right">Good</Heading>
+  <Fragment set:html={rule.html.good} />
+</div>
+<a href={`${SITE.repoUrl}/edit/master/${rule.path}`}>Edit this recommendation &rarr;</a>

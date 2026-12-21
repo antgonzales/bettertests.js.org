@@ -1,0 +1,106 @@
+---
+import Base from '../layouts/Base.astro';
+import RuleBody from '../components/RuleBody.astro';
+import Command from '../components/Command.astro';
+import { getRules, SITE } from '../lib/rules';
+
+const rules = await getRules();
+const url = (path: string) => new URL(path, Astro.site).href;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      name: SITE.title,
+      url: url('/'),
+      description: SITE.description,
+      author: { '@type': 'Person', name: SITE.author },
+    },
+    {
+      '@type': 'ItemList',
+      name: 'JavaScript testing best practices',
+      itemListElement: rules.map((rule) => ({
+        '@type': 'ListItem',
+        position: rule.order,
+        name: rule.title,
+        url: url(`/rules/${rule.id}/`),
+      })),
+    },
+  ],
+};
+---
+
+<Base jsonLd={jsonLd} markdown="/llms-full.txt">
+  <section class="intro">
+    <h1>What is Better Tests?</h1>
+    <p>
+      Better Tests is a collection of Javascript testing best practices inspired by{' '}
+      <a href="https://www.betterspecs.org/">BetterSpecs.org</a> to improve your coding skills and level up your test suite.
+    </p>
+    <p>
+      <em>Note:</em> These recommendations use the <code>describe</code>, <code>it</code>, and <code>expect</code>{' '}
+      syntax shared by most Javascript test runners, and Node's built-in <code>assert</code>. Make considerations when
+      using a different framework.
+    </p>
+  </section>
+
+  <section class="install" id="install">
+    <h2>Give the rules to your coding agent</h2>
+    <p>
+      The same recommendations ship as an agent skill. Your agent reads the ones that apply before it writes or reviews
+      a test.
+    </p>
+
+    <h3>Any agent that supports skills</h3>
+    <Command command={`npx skills add ${SITE.repo}`} />
+
+    <h3>Claude Code</h3>
+    <Command command={`claude plugin marketplace add ${SITE.repo}`} />
+    <Command command="claude plugin install better-tests@bettertests" />
+
+    <h3>Download</h3>
+    <p>
+      <a href="/better-tests.skill" download>Download better-tests.skill</a>, a zip archive with <code>SKILL.md</code>{' '}
+      and the rule files. Upload it to Claude, or unzip it into your agent's skills folder.
+    </p>
+    <p>
+      Agents can also read this site directly. Start at <a href="/llms.txt">llms.txt</a>, or add <code>.md</code> to any
+      recommendation's address.
+    </p>
+  </section>
+
+  <section class="recommendations" id="rules">
+    {
+      rules.map((rule) => (
+        <article class="recommendation" id={rule.id}>
+          <header class="recommendation-header">
+            <h2 class="recommendation-title">
+              <a href={`/rules/${rule.id}/`}>{rule.title}</a>
+            </h2>
+          </header>
+          <RuleBody rule={rule} />
+        </article>
+      ))
+    }
+  </section>
+
+  <section class="resources" id="resources">
+    <h2>Resources on the web</h2>
+    <ul>
+      <li>
+        <a href="https://medium.com/javascript-scene/tdd-the-rite-way-53c9b46f45e3">TDD the RITE Way</a> by Eric Elliott
+      </li>
+      <li>
+        <a href="https://kentcdodds.com/blog/introducing-the-react-testing-library"
+          >Introducing React Testing Library</a
+        > by Kent C. Dodds
+      </li>
+      <li>
+        <a href="https://www.anthonygonzales.dev/blog/how-to-test-data-fetching-components.html"
+          >Testing components that make API calls</a
+        > by Anthony Gonzales
+      </li>
+    </ul>
+  </section>
+</Base>

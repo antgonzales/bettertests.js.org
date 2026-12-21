@@ -1,0 +1,323 @@
+/*
+ * Ported from the original Jekyll stylesheets (_sass/*.scss).
+ * Same palette, type scale, layout, and recommendation styling.
+ */
+:root {
+  --white: #fff;
+  --ink: #222;
+  --eerie-black: #202020;
+  --topaz: #7f7e81;
+  --ochre: #ffd100;
+  --free-blue: #455ac8;
+  --link-bg: #fcf8f3;
+  --code-bg: #282c34;
+  --inline-code-bg: #002b36;
+
+  --mono: SFMono-Regular, Consolas, Liberation Mono, Menlo, monospace;
+  --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji',
+    'Segoe UI Emoji', 'Segoe UI Symbol';
+}
+
+/* Base */
+html {
+  font-size: 62.5%;
+  box-sizing: border-box;
+  scroll-padding-top: 3rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
+body {
+  margin: 0;
+  border-top: 0.4rem solid var(--ochre);
+  background: var(--white);
+  font-size: 1.6rem;
+  font-family: var(--sans);
+  line-height: 1.6;
+  color: var(--eerie-black);
+}
+
+::selection {
+  background: var(--ink);
+  color: var(--white);
+}
+
+a {
+  color: var(--ink);
+  text-decoration: none;
+  background: var(--link-bg);
+  border-bottom: 0.1em dotted;
+}
+
+a:hover,
+a:focus,
+a:active {
+  border-bottom-style: solid;
+  border-bottom-color: inherit;
+}
+
+:focus-visible {
+  outline: 0.2rem solid var(--free-blue);
+  outline-offset: 0.2rem;
+}
+
+/* Typography */
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  font-weight: 500;
+}
+
+h1 {
+  font-size: 3.6rem;
+  margin: 0 0 2.4rem;
+}
+
+h2 {
+  font-size: 3.04rem;
+  margin: 0 0 2rem;
+}
+
+h3 {
+  font-size: 2.4rem;
+}
+
+code,
+pre {
+  font-family: var(--mono);
+  font-size: 1.6rem;
+}
+
+:not(pre) > code {
+  background-color: var(--inline-code-bg);
+  color: var(--white);
+  padding: 0.5rem;
+  border-radius: 0.3rem;
+  line-height: 1.45;
+  vertical-align: middle;
+}
+
+/* Layout */
+.layout {
+  max-width: 108rem;
+  margin: auto;
+  display: flex;
+}
+
+.page-content {
+  flex: 1;
+  min-width: 0;
+  max-width: 68rem;
+  margin: 3rem auto auto;
+  padding-bottom: 6rem;
+}
+
+.site-header {
+  position: sticky;
+  flex: none;
+  width: 35rem;
+  padding: 3rem;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+/* Header */
+.site-marquee {
+  padding-bottom: 5rem;
+}
+
+.site-title {
+  letter-spacing: 0.2rem;
+  text-transform: uppercase;
+  font-weight: bold;
+}
+
+.site-description {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.site-nav ul {
+  margin-top: 0;
+  margin-bottom: 0;
+  padding-left: 0;
+  list-style-type: none;
+}
+
+.site-nav li {
+  padding: 1rem 0;
+}
+
+.site-nav a {
+  display: inline-block;
+  margin-top: 0.6rem;
+  margin-bottom: 0.6rem;
+}
+
+.site-nav a[aria-current='page'] {
+  border-bottom-style: solid;
+  font-weight: bold;
+}
+
+.site-nav-more {
+  margin-top: 3rem !important;
+  padding-top: 2rem !important;
+  border-top: 0.1rem solid #ddd;
+}
+
+/* Intro and install */
+.intro,
+.install,
+.resources {
+  margin-bottom: 6rem;
+}
+
+.install h3 {
+  font-size: 1.6rem;
+  font-weight: bold;
+  margin: 3rem 0 1rem;
+}
+
+.command {
+  display: flex;
+  margin-bottom: 1rem;
+  background: var(--code-bg);
+  border-radius: 0.6rem;
+  overflow: hidden;
+}
+
+.command pre {
+  flex: 1;
+  margin: 0;
+  padding: 1.5rem;
+  overflow-x: auto;
+  color: #abb2bf;
+}
+
+.command button {
+  font: inherit;
+  font-size: 1.4rem;
+  min-width: 8rem;
+  padding: 0 1.5rem;
+  color: var(--white);
+  background: none;
+  border: 0;
+  border-left: 0.1rem solid #3e4451;
+  cursor: pointer;
+}
+
+.command button:hover {
+  background: #3e4451;
+}
+
+/* Recommendations */
+.recommendation {
+  margin-bottom: 6rem;
+}
+
+.recommendation-title a {
+  color: inherit;
+  background: none;
+  border-bottom: 0;
+}
+
+.recommendation-title a:hover {
+  border-bottom: 0.1em solid;
+}
+
+.recommendation-content {
+  margin-bottom: 1.5rem;
+}
+
+.recommendation-content .spec {
+  color: white;
+  padding: 1.25rem 1.5rem;
+  border-radius: 0.6rem 0.6rem 0 0;
+  margin-top: 2.4rem;
+  margin-bottom: 0;
+  text-transform: uppercase;
+  font-size: 1.8rem;
+}
+
+.recommendation-content pre {
+  margin: 0;
+  padding: 1.5rem;
+  border-radius: 0 0 0.6rem 0.6rem;
+  overflow: auto;
+}
+
+.spec-wrong {
+  background-color: red;
+}
+
+.spec-right {
+  background-color: green;
+}
+
+/* Recommendation page */
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.pager-all {
+  display: flex;
+  gap: 2rem;
+  margin: 0 0 6rem;
+}
+
+@media (max-width: 800px) {
+  .layout {
+    display: block;
+  }
+
+  .site-header {
+    position: static;
+    width: auto;
+    height: auto;
+    padding: 2rem 2rem 0;
+  }
+
+  .site-marquee {
+    padding-bottom: 1rem;
+  }
+
+  .site-nav ul:first-child {
+    display: none;
+  }
+
+  .site-nav-more {
+    display: flex;
+    gap: 2rem;
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+    border-top: 0;
+  }
+
+  .page-content {
+    max-width: none;
+    padding-inline: 2rem;
+  }
+
+  h1 {
+    font-size: 3rem;
+  }
+
+  h2 {
+    font-size: 2.6rem;
+  }
+
+  code,
+  pre {
+    font-size: 1.4rem;
+  }
+}
