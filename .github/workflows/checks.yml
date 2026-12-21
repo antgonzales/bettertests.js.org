@@ -23,9 +23,6 @@ jobs:
   plugin:
     name: Install the Claude Code plugin
     runs-on: ubuntu-latest
-    env:
-      # A throwaway Claude Code home, so the install touches nothing else
-      HOME: ${{ runner.temp }}/claude-home
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v5
@@ -38,6 +35,8 @@ jobs:
       # install it from this checkout and confirm the skill loads.
       - name: Plugin installs and loads one skill
         run: |
+          # A throwaway Claude Code home, so the install touches nothing else
+          export HOME="$RUNNER_TEMP/claude-home"
           mkdir -p "$HOME"
           claude plugin marketplace add ./
           claude plugin install better-tests@bettertests
