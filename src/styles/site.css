@@ -139,8 +139,7 @@ a:focus-visible {
   padding: 4rem 0 6rem;
 }
 
-.intro,
-.resources {
+.intro {
   margin-bottom: 5rem;
 }
 
@@ -410,10 +409,6 @@ a:focus-visible {
   gap: 0.4rem 2.4rem;
   font-size: var(--small);
   color: var(--topaz);
-}
-
-.resources ul {
-  padding-left: 2rem;
 }
 
 @media (max-width: 56em) {
