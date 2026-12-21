@@ -1,0 +1,23 @@
+---
+import { SITE, type Rule } from '../lib/rules';
+
+interface Props {
+  rule: Rule;
+}
+
+const { rule } = Astro.props;
+---
+
+<div class="recommendation-content">
+  <Fragment set:html={rule.html.prose} />
+
+  <h3 class="spec spec-wrong">Bad</h3>
+  <Fragment set:html={rule.html.bad} />
+
+  <h3 class="spec spec-right">Good</h3>
+  <Fragment set:html={rule.html.good} />
+</div>
+<p class="recommendation-links">
+  <a href={`${SITE.repoUrl}/blob/master/${rule.testPath}`}>See the test these examples run in</a>
+  <a href={`${SITE.repoUrl}/edit/master/${rule.path}`}>Edit this rule &rarr;</a>
+</p>

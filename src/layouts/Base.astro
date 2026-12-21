@@ -1,0 +1,114 @@
+---
+import '../styles/site.css';
+import { getRules, SITE } from '../lib/rules';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Path to a markdown version of this page, for agents. */
+  markdown?: string;
+  jsonLd?: object;
+  type?: 'website' | 'article';
+}
+
+const { title, description = SITE.description, markdown, jsonLd, type = 'website' } = Astro.props;
+const rules = await getRules();
+const isHome = Astro.url.pathname === '/';
+const hasHero = Astro.slots.has('hero');
+const pageTitle = title ? `${title} | ${SITE.title}` : `${SITE.title}: JavaScript testing best practices`;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const image = new URL('/better-tests-logo.png', Astro.site).href;
+const GA_ID = 'G-Y79S89HB6T';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={SITE.author} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
+    {markdown && <link rel="alternate" type="text/markdown" href={markdown} />}
+
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={SITE.title} />
+    <meta property="og:title" content={title ?? SITE.title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+
+    {
+      import.meta.env.PROD && (
+        <>
+          <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} />
+          <script is:inline define:vars={{ GA_ID }}>
+            window.dataLayer = window.dataLayer || []; function gtag() { dataLayer.push(arguments); }
+            gtag('js', new Date()); gtag('config', GA_ID);
+          </script>
+        </>
+      )
+    }
+  </head>
+  <body>
+    <slot name="hero" />
+    <div class="layout">
+      <header class="site-header">
+        {
+          !hasHero && (
+            <div class="site-marquee">
+              <a class="site-title" href="/">
+                {SITE.title}
+              </a>
+              <p class="site-description">JavaScript testing best practices for people and coding agents.</p>
+            </div>
+          )
+        }
+        <nav class="site-nav" aria-label="Rules">
+          <ul>
+            {
+              rules.map((rule) => (
+                <li>
+                  <a href={isHome ? `#${rule.id}` : `/#${rule.id}`}>{rule.title}</a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+      </header>
+
+      <main class="page-content" aria-label="Content">
+        <slot />
+        <footer class="site-footer">
+          <h2>Disagree? Contribute!</h2>
+          <p>
+            <a href={SITE.repoUrl}>Issues and Pull Requests</a> are encouraged. Make our community stronger, help more
+            people learn, and have fun.
+          </p>
+          <p class="site-footer-links">
+            <a href={SITE.repoUrl}>GitHub</a>
+            <a href="/llms.txt">llms.txt</a>
+          </p>
+        </footer>
+      </main>
+    </div>
+
+    <script is:inline>
+      document.addEventListener('click', async (event) => {
+        const button = event.target.closest('[data-copy]');
+        if (!button) return;
+        await navigator.clipboard.writeText(button.dataset.copy);
+        const label = button.textContent;
+        button.textContent = 'Copied';
+        setTimeout(() => (button.textContent = label), 1500);
+      });
+    </script>
+  </body>
+</html>

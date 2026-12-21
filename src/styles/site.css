@@ -1,0 +1,456 @@
+/*
+ * Ported from the Jekyll stylesheets on the content/2026-rules-refresh branch.
+ *
+ * Prose in the system sans; code in the system mono. No webfonts: this page
+ * is read next to GitHub and MDN, and the code blocks are the content.
+ */
+:root {
+  --white: #fff;
+  --ochre: #ffd100;
+  --eerie-black: #202020;
+  --topaz: #7f7e81;
+
+  --inline-code-bg: #f0f0f2;
+  --code-bg: #282c34;
+  --code-header-bg: #21252b;
+  --rule-color: #e4e4e8;
+  --underline-color: #b9b9c2;
+  --bad: #e06c75; /* one-dark red, read on the dark header */
+  --good: #98c379; /* one-dark green */
+
+  --mono: ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+  --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji',
+    'Segoe UI Emoji';
+
+  --small: 1.5rem;
+}
+
+/* Base */
+html {
+  font-size: 62.5%;
+  box-sizing: border-box;
+  scroll-padding-top: 2.4rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
+body {
+  margin: 0;
+  border-top: 0.4rem solid var(--ochre);
+  background: var(--white);
+  font-size: 1.7rem;
+  font-family: var(--sans);
+  line-height: 1.55;
+  color: var(--eerie-black);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--ochre);
+  color: var(--eerie-black);
+}
+
+/* Typography */
+h1,
+h2,
+h3 {
+  line-height: 1.15;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  margin: 0 0 1.6rem;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: 3.2rem;
+}
+
+h2 {
+  font-size: 2.6rem;
+}
+
+p {
+  margin: 0 0 1.6rem;
+}
+
+strong {
+  font-weight: 600;
+}
+
+code,
+pre {
+  font-family: var(--mono);
+  font-size: 1.35rem;
+  line-height: 1.6;
+}
+
+:not(pre) > code {
+  font-size: 0.9em;
+  background: var(--inline-code-bg);
+  color: inherit;
+  padding: 0.1em 0.35em;
+  border-radius: 0.3rem;
+  white-space: nowrap;
+}
+
+pre {
+  margin: 0;
+  overflow-x: auto;
+  tab-size: 2;
+}
+
+a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--underline-color);
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.18em;
+}
+
+a:hover,
+a:focus-visible {
+  text-decoration-color: currentColor;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--ochre);
+  outline-offset: 2px;
+}
+
+/* Layout */
+.layout {
+  max-width: 112rem;
+  margin: 0 auto;
+  display: flex;
+  gap: 4rem;
+  padding: 0 2.4rem;
+}
+
+.page-content {
+  flex: 1 1 auto;
+  min-width: 0; /* lets code blocks scroll instead of widening the column */
+  max-width: 72rem;
+  padding: 4rem 0 6rem;
+}
+
+.intro {
+  margin-bottom: 5rem;
+}
+
+/* Header */
+.site-header {
+  position: sticky;
+  top: 0;
+  flex: 0 0 28rem;
+  align-self: flex-start;
+  max-height: 100vh;
+  overflow-y: auto;
+  padding: 4rem 0 4rem;
+}
+
+.site-marquee {
+  margin-bottom: 3.2rem;
+}
+
+.site-title {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: var(--small);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  margin-bottom: 0.6rem;
+}
+
+.site-title:focus-visible {
+  outline: none;
+  text-decoration: underline;
+  text-decoration-color: var(--ochre);
+  text-decoration-thickness: 0.2em;
+  text-underline-offset: 0.3em;
+}
+
+.site-description {
+  margin: 0;
+  font-size: var(--small);
+  color: var(--topaz);
+  max-width: 24ch;
+}
+
+.site-nav ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-nav li {
+  padding: 0.5rem 0;
+  font-size: var(--small);
+  line-height: 1.4;
+}
+
+.site-nav a {
+  text-decoration: none;
+}
+
+.site-nav a:hover,
+.site-nav a:focus-visible {
+  text-decoration: underline;
+  text-decoration-color: currentColor;
+  text-underline-offset: 0.18em;
+}
+
+.site-nav a[aria-current='page'] {
+  font-weight: 600;
+}
+
+
+/* Hero: full width, above the nav and content */
+.hero {
+  max-width: 112rem;
+  margin: 0 auto;
+  padding: 7.2rem 2.4rem 6.4rem;
+  display: flex;
+  align-items: center;
+  gap: 4rem;
+  border-bottom: 1px solid var(--rule-color);
+}
+
+.hero {
+  position: relative;
+}
+
+.hero-github {
+  position: absolute;
+  top: 2.4rem;
+  /* same right edge as the logo and the content column */
+  right: calc(2.4rem + clamp(0rem, min(100vw, 112rem) - 108.8rem, 3.2rem));
+  font-size: var(--small);
+}
+
+.hero-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 64rem;
+}
+
+.hero h1 {
+  font-size: 6.4rem;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  margin-bottom: 2rem;
+}
+
+.hero-lede {
+  font-size: 2.1rem;
+  line-height: 1.45;
+  margin-bottom: 3.2rem;
+}
+
+.hero-label {
+  font-weight: 600;
+  margin-bottom: 0.8rem;
+}
+
+.hero .command {
+  margin-bottom: 0;
+}
+
+.hero-logo {
+  flex: 0 0 auto;
+  /* right edge sits on the content column's right edge */
+  margin: 0 clamp(0rem, min(100vw, 112rem) - 108.8rem, 3.2rem) 0 auto;
+  /* shrinks with the page, and goes away on small screens */
+  width: clamp(12rem, 20vw, 22rem);
+  height: auto;
+  aspect-ratio: 1;
+}
+
+.hero-note,
+.site-footer-links {
+  font-size: var(--small);
+  color: var(--topaz);
+}
+
+.hero-note {
+  margin: 1.2rem 0 0;
+}
+
+.site-footer-links {
+  display: flex;
+  gap: 2.4rem;
+}
+
+.command {
+  display: flex;
+  margin-bottom: 0.8rem;
+  background: var(--code-bg);
+  border-radius: 0.6rem;
+  overflow: hidden;
+}
+
+.command pre {
+  flex: 1;
+  padding: 1.2rem 1.6rem;
+  color: #abb2bf;
+}
+
+.command button {
+  font-family: var(--mono);
+  font-size: 1.3rem;
+  min-width: 7.2rem;
+  padding: 0 1.4rem;
+  color: #abb2bf;
+  background: var(--code-header-bg);
+  border: 0;
+  cursor: pointer;
+}
+
+.command button:hover,
+.command button:focus-visible {
+  color: var(--white);
+}
+
+/* Recommendations */
+.recommendation {
+  margin-bottom: 7.2rem;
+}
+
+.recommendation-header {
+  margin-bottom: 1.6rem;
+}
+
+.recommendation-title {
+  margin: 0;
+}
+
+.recommendation-title a {
+  text-decoration: none;
+}
+
+.recommendation-title a:hover,
+.recommendation-title a:focus-visible {
+  text-decoration: underline;
+  text-decoration-color: var(--underline-color);
+}
+
+.recommendation-content {
+  margin-bottom: 1.6rem;
+}
+
+/*
+ * "Bad" / "Good" headers sit on the code block itself: same dark surface,
+ * label in the syntax theme's own red or green, and a rule in that color.
+ */
+.recommendation-content .spec {
+  margin: 2.4rem 0 0;
+  padding: 0.9rem 1.6rem;
+  background: var(--code-header-bg);
+  border-top: 3px solid;
+  border-radius: 0.6rem 0.6rem 0 0;
+  font-family: var(--mono);
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+}
+
+.spec-wrong {
+  color: var(--bad);
+  border-color: var(--bad);
+}
+
+.spec-right {
+  color: var(--good);
+  border-color: var(--good);
+}
+
+.recommendation-content pre {
+  padding: 1.6rem;
+  border-radius: 0 0 0.6rem 0.6rem;
+}
+
+.recommendation-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 2.4rem;
+  font-size: var(--small);
+  color: var(--topaz);
+}
+
+@media (max-width: 56em) {
+  .layout {
+    display: block;
+    padding: 0 1.6rem;
+  }
+
+  .page-content {
+    max-width: none;
+    padding-top: 2.4rem;
+  }
+
+  .site-header {
+    position: static;
+    flex: none;
+    max-height: none;
+    overflow: visible;
+    padding: 2.4rem 0 0;
+    border-bottom: 1px solid var(--rule-color);
+  }
+
+  .site-marquee {
+    margin-bottom: 2rem;
+  }
+
+  .site-description {
+    max-width: none;
+  }
+
+  .site-nav li {
+    padding: 0.35rem 0;
+  }
+
+  .hero {
+    display: block;
+    padding: 2.4rem 1.6rem 4rem;
+  }
+
+  .hero h1 {
+    font-size: 4.4rem;
+  }
+
+  .hero-lede {
+    font-size: 1.8rem;
+  }
+
+  .hero-github {
+    position: static;
+    display: block;
+    width: fit-content;
+    margin: 0 0 2rem auto;
+  }
+
+  .hero-logo {
+    display: none;
+  }
+
+  .hero-text {
+    width: 100%;
+    max-width: none;
+  }
+
+  .site-nav ul:last-child {
+    padding-bottom: 1.6rem;
+  }
+
+  .recommendation-content pre {
+    padding: 1.2rem;
+  }
+}

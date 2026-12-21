@@ -1,0 +1,22 @@
+{
+  "name": "bettertests",
+  "description": "JavaScript testing rules from bettertests.js.org",
+  "owner": {
+    "name": "Anthony Gonzales"
+  },
+  "plugins": [
+    {
+      "name": "better-tests",
+      "source": "./skills/better-tests",
+      "description": "Twelve rules for writing JavaScript tests that describe behavior and survive refactors",
+      "version": "1.0.0",
+      "author": {
+        "name": "Anthony Gonzales",
+        "url": "https://bettertests.js.org"
+      },
+      "homepage": "https://bettertests.js.org",
+      "repository": "https://github.com/antgonzales/bettertests.js.org",
+      "license": "MIT"
+    }
+  ]
+}

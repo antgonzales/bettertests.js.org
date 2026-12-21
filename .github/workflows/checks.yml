@@ -1,0 +1,43 @@
+name: checks
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+jobs:
+  build:
+    name: Build the site
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      # Also fails if a rule file is missing a section, or if SKILL.md
+      # links to a rule that does not exist (or misses one that does).
+      - run: npm run build
+
+  plugin:
+    name: Install the Claude Code plugin
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - run: npm install -g @anthropic-ai/claude-code
+      - name: Marketplace manifest is valid
+        run: claude plugin validate .
+      # validate does not check that the plugin's source folder exists, so
+      # install it from this checkout and confirm the skill loads.
+      - name: Plugin installs and loads one skill
+        run: |
+          # A throwaway Claude Code home, so the install touches nothing else
+          export HOME="$RUNNER_TEMP/claude-home"
+          mkdir -p "$HOME"
+          claude plugin marketplace add ./
+          claude plugin install better-tests@bettertests
+          claude plugin details better-tests@bettertests | grep -q 'Skills (1)  better-tests'

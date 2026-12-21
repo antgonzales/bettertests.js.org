@@ -1,0 +1,85 @@
+---
+import Base from '../layouts/Base.astro';
+import RuleBody from '../components/RuleBody.astro';
+import Command from '../components/Command.astro';
+import { getRules, SITE } from '../lib/rules';
+
+const rules = await getRules();
+const url = (path: string) => new URL(path, Astro.site).href;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      name: SITE.title,
+      url: url('/'),
+      description: SITE.description,
+      author: { '@type': 'Person', name: SITE.author },
+    },
+    {
+      '@type': 'ItemList',
+      name: 'JavaScript testing best practices',
+      itemListElement: rules.map((rule) => ({
+        '@type': 'ListItem',
+        position: rule.order,
+        name: rule.title,
+        url: url(`/#${rule.id}`),
+      })),
+    },
+  ],
+};
+---
+
+<Base jsonLd={jsonLd} markdown="/llms-full.txt">
+  <section slot="hero" class="hero">
+    <a class="hero-github" href={SITE.repoUrl}>View on GitHub</a>
+    <div class="hero-text">
+      <h1>Better Tests</h1>
+      <p class="hero-lede">
+        JavaScript testing best practices for people and coding agents, inspired by{' '}
+        <a href="https://www.betterspecs.org/">BetterSpecs.org</a>.
+      </p>
+
+      <p class="hero-label" id="install">Install as a skill for your coding agent:</p>
+      <Command command={`npx skills add ${SITE.repo}`} />
+      <p class="hero-note">
+        No terminal? <a href="/better-tests.skill" download>Download better-tests.skill</a>.
+      </p>
+    </div>
+    <svg class="hero-logo" viewBox="0 0 32 32" aria-hidden="true">
+      <rect width="32" height="32" rx="6" fill="#ffd100"></rect>
+      <path
+        d="M8.5 16.5l5 5 10-11"
+        fill="none"
+        stroke="#202020"
+        stroke-width="3.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"></path>
+    </svg>
+  </section>
+
+  <section class="intro">
+    <p>
+      <em>Note:</em> The examples use the <code>describe</code>, <code>it</code> and <code>expect</code> shared by most
+      JavaScript test runners, <a href="https://testing-library.com/">Testing Library</a> for components, and Node's
+      built-in <code>assert</code> for plain functions. Every code block below is lifted from a test that runs in CI;
+      see <a href={`${SITE.repoUrl}/tree/master/examples`}>examples/</a>.
+    </p>
+  </section>
+
+  <section class="recommendations" id="rules">
+    {
+      rules.map((rule) => (
+        <article class="recommendation" id={rule.id}>
+          <header class="recommendation-header">
+            <h2 class="recommendation-title">
+              <a href={`#${rule.id}`}>{rule.title}</a>
+            </h2>
+          </header>
+          <RuleBody rule={rule} />
+        </article>
+      ))
+    }
+  </section>
+</Base>
