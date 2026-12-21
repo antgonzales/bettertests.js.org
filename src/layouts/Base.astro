@@ -9,11 +9,9 @@ interface Props {
   markdown?: string;
   jsonLd?: object;
   type?: 'website' | 'article';
-  /** Id of the rule this page shows, if any. */
-  current?: string;
 }
 
-const { title, description = SITE.description, markdown, jsonLd, type = 'website', current } = Astro.props;
+const { title, description = SITE.description, markdown, jsonLd, type = 'website' } = Astro.props;
 const rules = await getRules();
 const isHome = Astro.url.pathname === '/';
 const hasHero = Astro.slots.has('hero');
@@ -86,12 +84,7 @@ const GA_ID = 'G-Y79S89HB6T';
             {
               rules.map((rule) => (
                 <li>
-                  <a
-                    href={isHome ? `#${rule.id}` : `/rules/${rule.id}/`}
-                    aria-current={rule.id === current ? 'page' : undefined}
-                  >
-                    {rule.title}
-                  </a>
+                  <a href={isHome ? `#${rule.id}` : `/#${rule.id}`}>{rule.title}</a>
                 </li>
               ))
             }

@@ -3,20 +3,18 @@ import { SITE, type Rule } from '../lib/rules';
 
 interface Props {
   rule: Rule;
-  /** Heading tag for the Bad and Good labels. */
-  heading?: 'h2' | 'h3';
 }
 
-const { rule, heading: Heading = 'h3' } = Astro.props;
+const { rule } = Astro.props;
 ---
 
 <div class="recommendation-content">
   <Fragment set:html={rule.html.prose} />
 
-  <Heading class="spec spec-wrong">Bad</Heading>
+  <h3 class="spec spec-wrong">Bad</h3>
   <Fragment set:html={rule.html.bad} />
 
-  <Heading class="spec spec-right">Good</Heading>
+  <h3 class="spec spec-right">Good</h3>
   <Fragment set:html={rule.html.good} />
 </div>
 <p class="recommendation-links">

@@ -24,7 +24,7 @@ const jsonLd = {
         '@type': 'ListItem',
         position: rule.order,
         name: rule.title,
-        url: url(`/rules/${rule.id}/`),
+        url: url(`/#${rule.id}`),
       })),
     },
   ],
@@ -77,7 +77,7 @@ const jsonLd = {
         <article class="recommendation" id={rule.id}>
           <header class="recommendation-header">
             <h2 class="recommendation-title">
-              <a href={`/rules/${rule.id}/`}>{rule.title}</a>
+              <a href={`#${rule.id}`}>{rule.title}</a>
             </h2>
           </header>
           <RuleBody rule={rule} />

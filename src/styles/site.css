@@ -403,26 +403,12 @@ a:focus-visible {
   border-radius: 0 0 0.6rem 0.6rem;
 }
 
-.recommendation-links,
-.pager,
-.pager-all {
+.recommendation-links {
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem 2.4rem;
   font-size: var(--small);
   color: var(--topaz);
-}
-
-.pager {
-  justify-content: space-between;
-  margin: 0 0 1.2rem;
-  padding-top: 2.4rem;
-  border-top: 1px solid var(--rule-color);
-  color: inherit;
-}
-
-.pager-all {
-  margin: 0 0 6rem;
 }
 
 .resources ul {
