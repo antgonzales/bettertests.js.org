@@ -43,4 +43,4 @@ npm run dev
 npm run build
 ```
 
-Pushes to `master` deploy to GitHub Pages through `.github/workflows/deploy.yml`.
+Pushes to `main` deploy to GitHub Pages through `.github/workflows/deploy.yml`.
