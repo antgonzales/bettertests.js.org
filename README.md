@@ -28,7 +28,7 @@ skills/better-tests/SKILL.md     the skill entry point
 skills/better-tests/rules/*.md   one file per rule
 examples/                        the tests every code block is lifted from
 src/                             Astro site that renders the rule files
-.claude-plugin/                  Claude Code plugin and marketplace manifests
+.claude-plugin/                  Claude Code marketplace; installs only skills/better-tests
 ```
 
 To change a rule's prose, edit its file in `skills/better-tests/rules/`. To change an example, edit the test in `examples/rules/` and run `npm run sync` there; CI fails if the two differ. See `examples/README.md`.
