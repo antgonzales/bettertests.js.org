@@ -5,7 +5,7 @@ import { SignUpForm } from '../src/SignUpForm.jsx';
 
 // example:bad
 // Problem: test ids prove nothing about labels or roles. The form could
-// lose its <label> elements and this test would still pass.
+// lose its <label> elements, and this test would still pass.
 describe('<SignUpForm />', () => {
   it('requires an email and a password', async () => {
     render(<SignUpForm />);

@@ -3,19 +3,19 @@ title: Stub the boundary, not your modules
 order: 11
 ---
 
-Mocking a module you own replaces the code you meant to test. Stub at the
-boundary instead: [msw](https://mswjs.io/) answers the network request your code
-really makes, and fake timers stand in for the clock. The test then covers the URL, headers, body and error
-handling, and you can refactor that module without touching a test.
-[nock](https://github.com/nock/nock) remains an option; from version 14 it also
-intercepts native `fetch`.
+Stub the environment, such as the network and the clock, not modules you own.
+Mocks are a code smell. Mocks are tempting but often test too much
+implementation and not enough behavior. You may want to use different tools in
+the future, and testing their implementation details only stops you from
+refactoring.
 
 ## Bad
 
 <!-- example:bad rules/11-stub-the-boundary-not-your-modules.test.jsx -->
 ```jsx
-// Problem: mocks a module we own. The real request is never made, so a
-// wrong URL, header, or body in api.js passes. (Jest: jest.spyOn)
+// Problem: the test mocks a module the project owns. The real request is
+// never made, so a wrong URL, header, or body in api.js still passes.
+// (Jest: jest.spyOn)
 describe('<SignUpForm />', () => {
   it('signs up a new user', async () => {
     vi.spyOn(api, 'createAccount').mockResolvedValue({ id: 1 });

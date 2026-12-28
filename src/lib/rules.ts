@@ -8,7 +8,7 @@ const RULES_DIR = join(SKILL_DIR, 'rules');
 export const SITE = {
   title: 'Better Tests',
   description:
-    'JavaScript testing best practices for people and coding agents. Twelve rules for tests that describe behavior and survive refactors, to read here or install as a skill.',
+    'JavaScript testing best practices for people and coding agents. Twelve rules for tests that describe behavior and survive refactors. Read them here or install them as a skill.',
   repo: 'antgonzales/bettertests.js.org',
   repoUrl: 'https://github.com/antgonzales/bettertests.js.org',
   author: 'Anthony Gonzales',

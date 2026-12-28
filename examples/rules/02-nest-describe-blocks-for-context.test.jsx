@@ -4,8 +4,8 @@ import { ProductPage } from '../src/ProductPage.jsx';
 import { buildProduct, buildUser } from '../src/factories.js';
 
 // example:bad
-// Problem: every title repeats the same condition, and the condition is
-// easy to leave out of one of them.
+// Problem: each title repeats the same condition. It is easy to leave the
+// condition out of one title.
 describe('<ProductPage />', () => {
   it('shows a guest banner when the user is not signed in', () => {
     render(<ProductPage product={buildProduct()} />);

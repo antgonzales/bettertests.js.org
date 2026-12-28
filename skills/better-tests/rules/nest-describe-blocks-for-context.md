@@ -3,17 +3,15 @@ title: Nest describe blocks for context
 order: 2
 ---
 
-Put a shared condition in a nested describe block ("when the user is a guest")
-instead of repeating it in every title. The report then reads as a sentence:
-ProductPage, when the user is a guest, links to sign in. Stop at two or three
-levels; deeper trees hide which setup applies to a test.
+Avoid putting the same context in every test title. Describe blocks are better
+at providing additional context.
 
 ## Bad
 
 <!-- example:bad rules/02-nest-describe-blocks-for-context.test.jsx -->
 ```jsx
-// Problem: every title repeats the same condition, and the condition is
-// easy to leave out of one of them.
+// Problem: each title repeats the same condition. It is easy to leave the
+// condition out of one title.
 describe('<ProductPage />', () => {
   it('shows a guest banner when the user is not signed in', () => {
     render(<ProductPage product={buildProduct()} />);

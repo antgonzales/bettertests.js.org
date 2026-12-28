@@ -3,18 +3,16 @@ title: Describe behavior, not implementation
 order: 3
 ---
 
-A title says what the user or caller gets, not how the code produces it.
-"Invites guests to sign in" survives a redesign; "renders the guest-banner
-element when user prop is null" changes with every refactor. Words like
-"correctly" and "properly" describe nothing. If you cannot name the behavior,
-you do not yet know what the test protects.
+Describe the expected behavior as clearly as possible, not the implementation
+details. A title tied to the implementation needs a rename each time the code
+is refactored.
 
 ## Bad
 
 <!-- example:bad rules/03-describe-behavior-not-implementation.test.jsx -->
 ```jsx
-// Problem: the titles describe how the code works today, so a refactor
-// that keeps the behavior forces a rename. "Correctly" says nothing.
+// Problem: the titles describe how the code works today. A refactor that
+// keeps the behavior forces a rename. "Correctly" says nothing.
 describe('<ProductPage />', () => {
   it('renders the guest-banner element when user prop is null', () => {
     render(<ProductPage product={buildProduct()} user={null} />);

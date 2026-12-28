@@ -25,8 +25,8 @@ async function fillAndSubmit() {
 }
 
 // example:bad
-// Problem: a fixed sleep. Too short and the test flakes; too long and
-// every run pays for it. getBy* throws if the sleep was not enough.
+// Problem: a fixed sleep. If it is too short, the test flakes. If it is too
+// long, every run pays for it. getBy* throws if the sleep is not enough.
 describe('<SignUpForm />', () => {
   it('confirms the sign-up', async () => {
     render(<SignUpForm />);

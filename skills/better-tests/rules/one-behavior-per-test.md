@@ -3,19 +3,18 @@ title: One behavior per test
 order: 5
 ---
 
-Each test proves one behavior, and its title names that behavior. That is
-not a cap of one `expect`: two assertions that together describe one outcome
-are fine. The problem is a test that checks the guest banner, the price and
-the cart in sequence. The first failure hides the others, and the title can no
-longer tell you what broke.
+Make each test specify one, and only one, behavior. A single behavior helps
+find errors by displaying the exact failing test and makes your code readable.
+Several assertions are fine when they describe the same behavior. Tests that
+check multiple behaviors become unfocused and confusing.
 
 ## Bad
 
 <!-- example:bad rules/05-one-behavior-per-test.test.jsx -->
 ```jsx
-// Problem: three unrelated behaviors in one test. When the price format
-// breaks, the failure is reported under "guest" and the cart assertion
-// never runs.
+// Problem: this test checks three unrelated behaviors. If the price format
+// breaks, the failure appears under "guest" and the cart assertion never
+// runs.
 describe('<ProductPage />', () => {
   it('shows guests the product and lets them add it to the cart', async () => {
     render(<ProductPage product={buildProduct({ priceCents: 19900 })} />);

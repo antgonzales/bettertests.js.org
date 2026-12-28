@@ -3,8 +3,8 @@ import { describe, it } from 'vitest';
 import { formatPrice } from '../src/transformData.js';
 
 // example:bad
-// Problem: four copies of the same test. Adding a case means copying a
-// block and hoping you edit both the input and the title.
+// Problem: four copies of the same test. To add a case, you copy a block
+// and must edit both the input and the title.
 describe('formatPrice()', () => {
   it('formats zero', () => {
     assert.equal(formatPrice(0), '$0.00');

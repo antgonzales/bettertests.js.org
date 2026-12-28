@@ -4,8 +4,8 @@ import { ProductPage } from '../src/ProductPage.jsx';
 import { buildProduct } from '../src/factories.js';
 
 // example:bad
-// Problem: asserts on class names and element order. Renaming a class or
-// moving the price fails the test while the page still looks right.
+// Problem: the test asserts on class names and element order. Renaming a
+// class or moving the price fails the test, and the page still looks right.
 describe('<ProductPage />', () => {
   it('shows the price', () => {
     const product = buildProduct({ priceCents: 19900 });

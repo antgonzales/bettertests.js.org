@@ -9,13 +9,13 @@ Twelve rules for writing JavaScript tests that describe behavior and survive ref
 
 ## How to use this skill
 
-1. Before writing or changing a test, read the rule files that match the task. Each file is short: the rule and why it exists, then a bad and a good example.
-2. Use the project's own test runner and assertion style. The examples use `describe`, `it`, and `expect`, Testing Library for components, and Node's built-in `assert` for plain functions.
-3. Before you report the work as done, run the checklist at the bottom.
+1. Read the rule files that match the task before you write or change a test. Each file is short: the rule, the reason, a bad example, and a good example.
+2. Use the project's own test runner and assertion style. The examples use `describe`, `it`, and `expect`; Testing Library for components; and Node's built-in `assert` for plain functions.
+3. Run the checklist at the bottom before you report the work as done.
 
-Every example is lifted from a test that runs in CI. The bad examples pass too; each opens with a comment that says what is wrong with it.
+Every example comes from a test that runs in CI. The bad examples pass too. Each bad example opens with a comment that states the problem.
 
-If a rule conflicts with an explicit instruction from the user or the project's own conventions, follow the instruction and say which rule you set aside.
+If a rule conflicts with an explicit instruction from the user or with the project's own conventions, follow the instruction or convention. State which rule you set aside.
 
 ## Rules
 
@@ -44,4 +44,4 @@ If a rule conflicts with an explicit instruction from the user or the project's 
 - Every async call is awaited. No `setTimeout` waits.
 - No mocks of modules the project owns. The network and the clock are stubbed at the boundary.
 - Snapshots appear only where the exact output is the behavior.
-- The tests were run, and the summary reports the actual result.
+- The tests ran. The summary reports the actual result.

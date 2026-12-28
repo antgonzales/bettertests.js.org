@@ -3,18 +3,17 @@ title: Create only the data you need
 order: 7
 ---
 
-Build the data each test needs inside that test, using small factories that
-take overrides. A broad `beforeEach` that signs in a user and seeds reviews
-makes every test depend on all of it, slows the suite, and leaves no room for
-the empty or guest states. If several tests share identical setup, nest them
-in a describe block and scope the hook there.
+It is tempting to set up all the data required to avoid errors. Doing so makes
+testing in isolation difficult and does not allow you to address situations
+with missing data. Add data for specific contexts or individual tests only when
+necessary.
 
 ## Bad
 
 <!-- example:bad rules/07-create-only-the-data-you-need.test.jsx -->
 ```jsx
-// Problem: every test pays for a user and three reviews, and no test can
-// cover the guest or "no reviews" states without undoing the setup.
+// Problem: every test pays for a user and three reviews. No test can cover
+// the guest state or the "no reviews" state without undoing the setup.
 describe('<ProductPage />', () => {
   let product;
   let user;

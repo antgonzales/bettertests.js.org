@@ -20,8 +20,9 @@ async function fillAndSubmit() {
 }
 
 // example:bad
-// Problem: mocks a module we own. The real request is never made, so a
-// wrong URL, header, or body in api.js passes. (Jest: jest.spyOn)
+// Problem: the test mocks a module the project owns. The real request is
+// never made, so a wrong URL, header, or body in api.js still passes.
+// (Jest: jest.spyOn)
 describe('<SignUpForm />', () => {
   it('signs up a new user', async () => {
     vi.spyOn(api, 'createAccount').mockResolvedValue({ id: 1 });

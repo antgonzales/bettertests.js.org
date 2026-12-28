@@ -3,18 +3,16 @@ title: Use test.each for tables
 order: 6
 ---
 
-When the same assertion runs against different inputs, write the cases as a
-table with `test.each` (or `it.each`) instead of copying the test. Each row
-becomes its own reported test with the values in its title, adding a case is
-one line, and the assertion exists in a single place. Reach for it the moment
-you paste a test and change one literal.
+Write repeated cases as a table, with one row for each input. It is tempting to
+copy a test each time a new input appears, but every copy repeats the assertion
+and every new case means another block to edit.
 
 ## Bad
 
 <!-- example:bad rules/06-use-test-each-for-tables.test.jsx -->
 ```jsx
-// Problem: four copies of the same test. Adding a case means copying a
-// block and hoping you edit both the input and the title.
+// Problem: four copies of the same test. To add a case, you copy a block
+// and must edit both the input and the title.
 describe('formatPrice()', () => {
   it('formats zero', () => {
     assert.equal(formatPrice(0), '$0.00');

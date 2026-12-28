@@ -6,8 +6,8 @@ import { transformData } from '../src/transformData.js';
 import { buildProduct } from '../src/factories.js';
 
 // example:bad
-// Problem: the titles describe how the code works today, so a refactor
-// that keeps the behavior forces a rename. "Correctly" says nothing.
+// Problem: the titles describe how the code works today. A refactor that
+// keeps the behavior forces a rename. "Correctly" says nothing.
 describe('<ProductPage />', () => {
   it('renders the guest-banner element when user prop is null', () => {
     render(<ProductPage product={buildProduct()} user={null} />);

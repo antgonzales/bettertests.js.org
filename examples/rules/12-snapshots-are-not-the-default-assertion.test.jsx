@@ -4,8 +4,8 @@ import { ProductPage } from '../src/ProductPage.jsx';
 import { buildProduct } from '../src/factories.js';
 
 // example:bad
-// Problem: pins the banner's exact markup. Any change to that markup
-// fails the test, and nobody reads the diff before pressing "update".
+// Problem: the test pins the banner's exact markup. Any change to that
+// markup fails the test, and nobody reads the diff before pressing "update".
 describe('<ProductPage />', () => {
   it('shows the guest banner', () => {
     const product = buildProduct({

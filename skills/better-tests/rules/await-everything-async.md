@@ -3,19 +3,15 @@ title: Await everything async
 order: 10
 ---
 
-Anything that resolves later must be awaited: user events, `findBy*` queries,
-`expect().resolves` and `expect().rejects`. An unawaited assertion passes
-before it runs. Never wait with `setTimeout`; use `findBy*` or `waitFor`, which
-poll and fail with a clear message. Skip the `done` callback and return a
-promise instead. For timers in your
-own code, use fake timers.
+Await every async call. A missing await can pass the test before the assertion
+runs. Wait for the result, not for a fixed amount of time.
 
 ## Bad
 
 <!-- example:bad rules/10-await-everything-async.test.jsx -->
 ```jsx
-// Problem: a fixed sleep. Too short and the test flakes; too long and
-// every run pays for it. getBy* throws if the sleep was not enough.
+// Problem: a fixed sleep. If it is too short, the test flakes. If it is too
+// long, every run pays for it. getBy* throws if the sleep is not enough.
 describe('<SignUpForm />', () => {
   it('confirms the sign-up', async () => {
     render(<SignUpForm />);

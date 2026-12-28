@@ -5,9 +5,9 @@ import { ProductPage } from '../src/ProductPage.jsx';
 import { buildProduct } from '../src/factories.js';
 
 // example:bad
-// Problem: three unrelated behaviors in one test. When the price format
-// breaks, the failure is reported under "guest" and the cart assertion
-// never runs.
+// Problem: this test checks three unrelated behaviors. If the price format
+// breaks, the failure appears under "guest" and the cart assertion never
+// runs.
 describe('<ProductPage />', () => {
   it('shows guests the product and lets them add it to the cart', async () => {
     render(<ProductPage product={buildProduct({ priceCents: 19900 })} />);

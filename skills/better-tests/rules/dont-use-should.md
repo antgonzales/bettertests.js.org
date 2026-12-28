@@ -3,11 +3,9 @@ title: Don't use "should"
 order: 4
 ---
 
-Every title that starts with "should" spends its first word on nothing. Write
-the behavior in the present tense as a fact about the subject: "shows the
-price", "adds the product to the cart". The output reads as a specification,
-and a failing line tells you what is broken rather than what ought to
-happen.
+"Should" is repetitive and does not provide useful or meaningful information
+about expected behavior. Use actionable, present tense language in
+descriptions.
 
 ## Bad
 

@@ -3,18 +3,17 @@ title: Snapshots are not the default assertion
 order: 12
 ---
 
-A snapshot pins every byte of the output, so any markup change fails it, and
-the fix is one keystroke that nobody reviews. Use one only when the exact output
-is the behavior: a serializer, an error message, generated config. For
-components, assert the text and roles the behavior depends on. If you do
-snapshot, keep it inline and small enough to read in a diff.
+Use a snapshot only when the exact output is the behavior, such as a
+serializer, an error message, or generated config. Snapshots are tempting, but
+any change fails them, and the fix takes one keystroke that nobody reviews. For
+everything else, assert only what the behavior depends on.
 
 ## Bad
 
 <!-- example:bad rules/12-snapshots-are-not-the-default-assertion.test.jsx -->
 ```jsx
-// Problem: pins the banner's exact markup. Any change to that markup
-// fails the test, and nobody reads the diff before pressing "update".
+// Problem: the test pins the banner's exact markup. Any change to that
+// markup fails the test, and nobody reads the diff before pressing "update".
 describe('<ProductPage />', () => {
   it('shows the guest banner', () => {
     const product = buildProduct({

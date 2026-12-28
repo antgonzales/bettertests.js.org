@@ -4,8 +4,8 @@ import { ProductPage } from '../src/ProductPage.jsx';
 import { buildProduct, buildReview, buildUser } from '../src/factories.js';
 
 // example:bad
-// Problem: every test pays for a user and three reviews, and no test can
-// cover the guest or "no reviews" states without undoing the setup.
+// Problem: every test pays for a user and three reviews. No test can cover
+// the guest state or the "no reviews" state without undoing the setup.
 describe('<ProductPage />', () => {
   let product;
   let user;
