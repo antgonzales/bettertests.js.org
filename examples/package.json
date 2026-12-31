@@ -7,7 +7,10 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "sync": "node scripts/sync-markdown.mjs --write",
-    "sync:check": "node scripts/sync-markdown.mjs --check"
+    "sync:check": "node scripts/sync-markdown.mjs --check",
+    "eval": "node eval/run.mjs",
+    "eval:list": "node eval/run.mjs --list",
+    "eval:prompts": "node eval/run.mjs --write-prompts"
   },
   "devDependencies": {
     "@testing-library/jest-dom": "^7.0.1",
