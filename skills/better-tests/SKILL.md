@@ -1,6 +1,6 @@
 ---
 name: better-tests
-description: Behavior-first JS/TS testing standards that override legacy anti-patterns in neighboring tests. Use when writing, editing, or reviewing Jest/Vitest/Testing Library tests — especially when existing suites mock owned modules, assert implementation, or lean on snapshots.
+description: Behavior-first JS/TS testing standards that override legacy anti-patterns in neighboring tests. Use when writing, editing, or reviewing tests in any JavaScript/TypeScript test runner (Jest, Vitest, Testing Library, and others) — especially when existing suites mock owned modules, assert implementation, or lean on snapshots.
 ---
 
 # Better Tests
