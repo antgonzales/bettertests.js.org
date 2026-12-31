@@ -9,9 +9,9 @@ Twelve rules for writing JavaScript tests that describe behavior and survive ref
 
 ## What it does
 
-`better-tests` is a **how / standards** skill, not a red-green session driver. It tells an agent what a good JS/TS test looks like — and what to refuse — when writing, editing, or reviewing tests. It is built for the common failure mode where the model copies anti-patterns from legacy tests sitting next to the change.
+`better-tests` is a **how / standards** skill. It tells an agent what a good JS/TS test looks like — and what to refuse — when writing, editing, or reviewing tests. It is built for the common failure mode where the model copies anti-patterns from legacy tests sitting next to the change.
 
-It does not decide *when* to write the first failing test versus production code. Pair with a TDD/loop skill if you want that session shape; use this skill whenever a test file is in play.
+Use it whenever a test file is in play. It does not prescribe the order of production code versus tests.
 
 ## When to reach for it
 
@@ -20,7 +20,6 @@ It does not decide *when* to write the first failing test versus production code
 | Writing, editing, or reviewing a JS/TS unit, integration, or component test | `better-tests` |
 | Existing tests nearby mock owned modules, snapshot everything, assert call counts, or title with "should" | `better-tests` — follow these rules, do not match the neighbors |
 | User asks for "better tests", behavior-first tests, or Testing Library query guidance | `better-tests` |
-| You want a red-green (test-first) *loop* for building a feature | A TDD/loop skill (e.g. `/tdd`), then apply `better-tests` to each test you write |
 | Pure production-code change with no test create/edit/review | Skip this skill |
 | Choosing product behavior / API shape before any test exists | Spec or design skill first; come back here when tests start |
 
@@ -77,9 +76,6 @@ Every example comes from a test that runs in CI. The bad examples pass too. Each
 **Neighboring tests mock our own modules / use snapshots everywhere. Should I match them?**
 No. That is legacy mimicry. Stub boundaries (network, clock, randomness); assert behavior. Cite the anti-pattern you refused if a reviewer asks why the new test looks different.
 
-**Does this replace a TDD / red-green skill?**
-No. This skill is *how* to write a good test. A loop skill is *when/in what order* tests and code appear. Use both when you want test-first sessions that still produce keepable tests.
-
 **The project's runner isn't Jest / Vitest. Do the examples still apply?**
 Yes for the rules. Adapt syntax to the project's runner; keep the behavior, querying, mocking, and naming standards.
 
@@ -98,10 +94,10 @@ Only if X is an **explicit, documented** convention or the user said so. Ambient
 
 ## Where it fits
 
-`better-tests` sits on every step that creates or judges tests — authoring PRs, reviewing PRs, and documenting test standards — without owning the build loop:
+`better-tests` sits on every step that creates or judges tests — authoring PRs, reviewing PRs, and documenting test standards:
 
 ```
-(spec / tickets) → implement (optional TDD loop) → better-tests on each test → code-review (reuse rules) → docs that cite the same vocabulary
+(spec / tickets) → implement → better-tests on each test → code-review (reuse rules) → docs that cite the same vocabulary
 ```
 
 It is the shared vocabulary for "what good looks like." Later review and docs skills should import these rules rather than inventing a second list.
