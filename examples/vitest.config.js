@@ -7,7 +7,8 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     setupFiles: ['./vitest.setup.js'],
-    include: ['rules/**/*.test.jsx'],
+    include: ['rules/**/*.test.jsx', 'eval/**/*.test.mjs'],
+    environmentMatchGlobs: [['eval/**', 'node']],
     restoreMocks: true,
   },
 });

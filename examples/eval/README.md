@@ -34,6 +34,7 @@ Testing Library appears in some examples as a query/assertion helper under Vites
 From `examples/`:
 
 ```bash
+npm test            # rules goldens + eval unit tests (judges / load-fixtures)
 npm run eval          # score fixtures; exit 1 on mismatch
 npm run eval:list     # list fixture ids and which have judges
 npm run eval:prompts  # write prompt packs under eval/out/ (gitignored)

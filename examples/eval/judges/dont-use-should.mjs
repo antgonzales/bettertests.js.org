@@ -2,11 +2,12 @@
 /**
  * Mechanical judge for the dont-use-should rule.
  * Fails when an it()/test() title contains the word "should".
+ * Includes it.only / it.skip / test.only / test.skip.
  * Reasonable string parse — not a full AST.
  */
 
 const TITLE_CALL =
-  /\b(?:it|test)\s*\(\s*(['"`])((?:\\.|(?!\1)[\s\S])*?)\1/g;
+  /\b(?:it|test)(?:\.(?:only|skip))?\s*\(\s*(['"`])((?:\\.|(?!\1)[\s\S])*?)\1/g;
 
 /**
  * @param {string} source
