@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
- * Phase 1 skill eval harness.
+ * Fixture quiz CLI.
  * Scores existing bad/good fixtures with mechanical judges.
- * No LLM in CI. Optional --write-prompts for a future agent loop.
+ * No LLM. Optional --write-prompts for a future agent loop.
  */
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -69,7 +69,7 @@ function main() {
   }
 
   let failed = 0;
-  console.log('better-tests skill eval (Phase 1)\n');
+  console.log('better-tests fixture quiz\n');
 
   for (const f of judged) {
     const judge = JUDGES[f.ruleSlug];
