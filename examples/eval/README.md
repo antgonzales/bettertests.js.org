@@ -25,7 +25,7 @@ For each rule that has a **mechanical judge** (starting with `dont-use-should`):
 1. `judge(bad)` must **fail**
 2. `judge(good)` must **pass**
 
-That proves the judge agrees with the goldens. CI runs this after `sync:check`. **No LLM in CI.**
+That proves the judge agrees with the goldens. **No LLM in CI.** Today CI runs `npm test` (rules goldens + judge/load-fixtures unit tests, including the harness-contract check for `04-dont-use-should`). Full `npm run eval` stays local until the workflow one-liner lands.
 
 Testing Library appears in some examples as a query/assertion helper under Vitest (the test runner). It is not a runner.
 
@@ -40,7 +40,7 @@ npm run eval:list     # list fixture ids and which have judges
 npm run eval:prompts  # write prompt packs under eval/out/ (gitignored)
 ```
 
-`eval:prompts` is for a **future agent loop**: feed `bad` + the skill rule markdown path to an agent, then re-run the same judge on the rewrite. Phase 1 only wires the judge and CI quiz.
+`eval:prompts` is for a **future agent loop**: feed `bad` + the skill rule markdown path to an agent, then re-run the same judge on the rewrite. Phase 1 wires the judge; full CI quiz waits on the workflow one-liner.
 
 ## Adding the next rule
 

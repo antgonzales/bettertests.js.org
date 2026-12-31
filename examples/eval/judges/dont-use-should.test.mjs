@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { judge } from './dont-use-should.mjs';
+import { loadFixtures } from '../load-fixtures.mjs';
 
 describe('dont-use-should judge', () => {
   it('fails when it() title contains should', () => {
@@ -45,5 +46,16 @@ test("renders the form", () => {})`);
 })`);
     expect(result.ok).toBe(true);
     expect(result.findings).toEqual([]);
+  });
+
+  it('agrees with the 04-dont-use-should fixture goldens', () => {
+    const fixture = loadFixtures().find((f) => f.id === '04-dont-use-should');
+    expect(fixture).toBeDefined();
+    const bad = judge(fixture.bad);
+    const good = judge(fixture.good);
+    expect(bad.ok).toBe(false);
+    expect(bad.findings.length).toBeGreaterThan(0);
+    expect(good.ok).toBe(true);
+    expect(good.findings).toEqual([]);
   });
 });

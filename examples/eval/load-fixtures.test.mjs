@@ -1,10 +1,20 @@
+import { readdirSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { loadFixtures } from './load-fixtures.mjs';
 
+const rulesDir = join(dirname(fileURLToPath(import.meta.url)), '..', 'rules');
+
 describe('loadFixtures', () => {
-  it('loads 12 fixtures from rules/', () => {
+  it('loads one fixture per rules/*.test.jsx', () => {
+    const ruleFiles = readdirSync(rulesDir)
+      .filter((f) => f.endsWith('.test.jsx'))
+      .sort();
     const fixtures = loadFixtures();
-    expect(fixtures).toHaveLength(12);
+    expect(fixtures.map((f) => f.id)).toEqual(
+      ruleFiles.map((f) => f.replace(/\.test\.jsx$/, '')),
+    );
   });
 
   it('gives every fixture non-empty bad and good regions', () => {
